@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 no GitHub — guia explicado</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+<style>
+:root{--f:#0d0b08;--c:#1a1610;--c2:#231d14;--o:#e8b64a;--o2:#ffd77a;--t:#f3ead8;--t2:#b9ab90;--b:#3a3020}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#2a1f0d 0,var(--f) 60%) fixed;color:var(--t);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:28px 16px 10px;text-align:center}
+h1{margin:0;font-size:30px;background:linear-gradient(90deg,var(--o2),var(--o),#c98a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--t2);margin:6px 0 0}
+.voltar{display:inline-block;margin-top:10px;color:var(--o2);text-decoration:none;font-size:14px}
+.barra{position:sticky;top:0;z-index:5;background:rgba(13,11,8,.94);backdrop-filter:blur(6px);padding:10px 12px;border-bottom:1px solid var(--b)}
+#q{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--b);background:var(--c);color:var(--t);font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--b);background:var(--c);color:var(--t);padding:7px 12px;border-radius:999px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--o);color:#1b1206;border-color:var(--o);font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav a{flex:none;color:var(--t);text-decoration:none;background:var(--c2);border:1px solid var(--b);padding:6px 11px;border-radius:10px;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:0 12px 40px}
+.caixa{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;margin:14px 0}
+.caixa h2{margin:0 0 10px;font-size:19px;color:var(--o2)}
+.qqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.qq{display:flex;gap:10px;align-items:center;background:var(--c2);border:1px solid var(--b);border-radius:12px;padding:8px;color:var(--t);text-decoration:none;font-size:14px}
+.qq img{width:46px;height:46px;border-radius:10px}
+.qq b{color:var(--o2)}
+section h2{font-size:22px;margin:26px 0 2px}section h2 small{font-size:13px;color:var(--t2);background:var(--c2);padding:2px 8px;border-radius:999px;vertical-align:middle}
+.desc{color:var(--t2);margin:0 0 10px}.desc a{color:var(--o2)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.s-loja,.s-rec{border-color:#5a7a2a}.s-loja{box-shadow:0 0 0 1px #e8b64a55 inset}.s-nao{border-color:#7a2a2a;background:#1d1010}.s-cuidado{border-color:#7a5a1a}
+.topo{display:flex;gap:12px;align-items:center}
+.topo img,.sem{width:58px;height:58px;border-radius:14px;flex:none;object-fit:cover;background:var(--c2)}.sem{display:grid;place-items:center;font-size:28px}
+.s-nao .topo img{filter:grayscale(1) brightness(.7)}
+h3{margin:0;font-size:18px}.repo{color:var(--t2);font-size:12px;word-break:break-all}
+.selo{display:inline-block;margin-top:4px;font-size:12px;padding:2px 8px;border-radius:999px;font-weight:700}
+.selo.loja{background:var(--o);color:#1b1206}.selo.rec{background:#2f4a14;color:#c8f08a}.selo.pc{background:#14324a;color:#9ad2ff}
+.selo.novo{background:#3a2a4a;color:#dcc0ff}.selo.info{background:#2a2a2a;color:#ddd}.selo.cuidado{background:#4a3410;color:#ffd27a}.selo.nao{background:#4a1414;color:#ffb0b0}
+.card p{margin:10px 0 0;font-size:15px}.obs{color:var(--o2);font-size:14px!important}
+.rodape{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--t2)}
+.gh,.bt-loja{text-decoration:none;padding:6px 10px;border-radius:10px;font-weight:700}
+.gh{color:var(--t);background:var(--c2);border:1px solid var(--b)}.bt-loja{color:#1b1206;background:var(--o)}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px;font-size:14px}.glos b{color:var(--o2)}
+.vazio{display:none;text-align:center;color:var(--t2);padding:30px}
+footer{text-align:center;color:var(--t2);font-size:13px;padding:20px}
+.esc{display:none!important}
+</style></head><body>
+<header><h1>🎮 PS4 no GitHub</h1>
+<p class="sub">48 projetos do PS4 desbloqueado explicados em português · 7 já estão na nossa Loja · todos os da Loja conferidos contra vírus</p>
+<a class="voltar" href="https://luisgabriel102.github.io/ps4/">← Voltar à Central do PS4</a></header>
+<div class="barra"><input id="q" type="search" placeholder="🔎 Procurar (ex.: save, idioma, PSP, trapaça)">
+<div class="chips"><button class="chip on" data-f="">Todos</button><button class="chip" data-f="loja">🏪 Na Loja</button><button class="chip" data-f="rec">✅ Recomendados</button><button class="chip" data-f="novo">🧪 Novos</button><button class="chip" data-f="pc">💻 No PC</button><button class="chip" data-f="cuidado">⚠️ Cuidado</button><button class="chip" data-f="nao">🚫 Não use</button></div></div>
+<nav><a href="#base">🔓 Base do desbloqueio</a><a href="#plugins">🧩 Plugins do GoldHEN</a><a href="#trapacas">🎯 Trapaças e patches</a><a href="#saves">💾 Saves</a><a href="#instalar">📦 Instalar e organizar</a><a href="#emu">🕹️ Emuladores</a><a href="#video">📺 Vídeo, nuvem e jogar à distância</a><a href="#ports">🏗️ Jogos livres feitos para o PS4</a><a href="#pc">🛠️ Para criar e traduzir (no PC)</a><a href="#linux">🐧 Linux no PS4</a><a href="#nao">🚫 Não use</a></nav>
+<main>
+<div class="caixa"><h2>⚡ Comece aqui: eu quero…</h2><div class="qqs"><a class="qq" href="#" data-q="game language"><img src="img/app-idioma.png" alt=""><span><b>Mudar o idioma de um jogo (PT-PT → PT-BR)</b><br>Game Language</span></a><a class="qq" href="#" data-q="gerenciador de plugins"><img src="img/app-plugins.png" alt=""><span><b>Ligar/desligar plugins sem FTP</b><br>Gerenciador de Plugins</span></a><a class="qq" href="#" data-q="gerenciador de trapaças"><img src="img/app-trapacas.png" alt=""><span><b>Trapaças e 60 FPS</b><br>Gerenciador de Trapaças</span></a><a class="qq" href="#" data-q="apollo"><img src="img/app-apollo.png" alt=""><span><b>Backup dos saves</b><br>Apollo</span></a><a class="qq" href="#" data-q="playtube"><img src="img/app-youtube.png" alt=""><span><b>YouTube sem propaganda</b><br>Playtube</span></a><a class="qq" href="#" data-q="m33"><img src="img/app-psp.png" alt=""><span><b>Jogar PSP</b><br>M33</span></a><a class="qq" href="#" data-q="loja do gabriel"><img src="img/app-loja.png" alt=""><span><b>Instalar os nossos jogos e mods</b><br>Loja do Gabriel</span></a></div></div>
+<section id="base"><h2>🔓 Base do desbloqueio <small>3</small></h2><p class="desc">O que faz o PS4 aceitar coisas de fora. O desbloqueio em si fica na nossa página <a href="https://luisgabriel102.github.io/ps4/desbloqueio/">/desbloqueio</a>.</p>
+<div class="grade"><article class="card s-rec" data-selo="rec" data-busca="goldhen goldhen/goldhen o coração do desbloqueio. liga o modo caseiro e traz o menu do goldhen: trapaças, plugins, ftp e instalar jogos e apps de fora. é o que roda no seu ps4 hoje. ✅ recomendado">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>GoldHEN</h3><div class="repo">GoldHEN/GoldHEN</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>O coração do desbloqueio. Liga o modo caseiro e traz o menu do GoldHEN: trapaças, plugins, FTP e instalar jogos e apps de fora.</p><p class="obs">🔎 É o que roda no seu PS4 hoje.</p>
+ <div class="rodape"><span>⭐ 3,5 mil · atualizado há 10 meses</span><a class="gh" href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-pc" data-selo="pc" data-busca="kit de plugins goldhen/goldhen_plugins_sdk kit para programadores criarem plugins novos. se um dia fizermos um plugin nosso, é com ele.  💻 no pc/celular">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>Kit de plugins</h3><div class="repo">GoldHEN/GoldHEN_Plugins_SDK</div><span class="selo pc">💻 No PC/celular</span></div></div>
+ <p>Kit para programadores criarem plugins novos. Se um dia fizermos um plugin nosso, é com ele.</p>
+ <div class="rodape"><span>⭐ 47 · atualizado há 2 anos</span><a class="gh" href="https://github.com/GoldHEN/GoldHEN_Plugins_SDK" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-info" data-selo="info" data-busca="exploit host al-azif/ps4-exploit-host servidor para hospedar a página de desbloqueio na sua rede. a gente já tem a nossa página, então não precisa.  ℹ️ bom saber">
+ <div class="topo"><img src="img/av_al-azif.png" alt="" loading="lazy">
+  <div><h3>Exploit Host</h3><div class="repo">Al-Azif/ps4-exploit-host</div><span class="selo info">ℹ️ Bom saber</span></div></div>
+ <p>Servidor para hospedar a página de desbloqueio na sua rede. A gente já tem a nossa página, então não precisa.</p>
+ <div class="rodape"><span>⭐ 1,2 mil · atualizado há 2 anos</span><a class="gh" href="https://github.com/Al-Azif/ps4-exploit-host" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="plugins"><h2>🧩 Plugins do GoldHEN <small>7</small></h2><p class="desc">Pedacinhos de código que entram no jogo antes dele abrir: FPS, botões, idioma, trocar arquivos.</p>
+<div class="grade"><article class="card s-rec" data-selo="rec" data-busca="plugins oficiais goldhen/goldhen_plugins_repository os plugins oficiais: &lt;b&gt;afr&lt;/b&gt; (troca arquivos do jogo sem reinstalar: é assim que a loja vai pôr os nossos mods), &lt;b&gt;game patch&lt;/b&gt; (60 fps e correções), tirar limite de fps, forçar 1080p, remapear botões e zona morta, tirar a marca d&#x27;água do compartilhar. já está no nosso drive (versão 1.210). ✅ recomendado">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>Plugins oficiais</h3><div class="repo">GoldHEN/GoldHEN_Plugins_Repository</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>Os plugins oficiais: <b>AFR</b> (troca arquivos do jogo sem reinstalar: é assim que a Loja vai pôr os nossos mods), <b>Game Patch</b> (60 FPS e correções), tirar limite de FPS, forçar 1080p, remapear botões e zona morta, tirar a marca d'água do compartilhar.</p><p class="obs">🔎 Já está no nosso Drive (versão 1.210).</p>
+ <div class="rodape"><span>⭐ 307 · atualizado há 1 ano</span><a class="gh" href="https://github.com/GoldHEN/GoldHEN_Plugins_Repository" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-loja" data-selo="loja" data-busca="game language jorditomasg/ps4-game-language escolhe em que idioma cada jogo abre, pela região do jogo. resolve o caso clássico: jogo europeu abrindo em português de portugal ou em inglês. ele instala o próprio plugin sozinho. conferido: sem vírus e não usa a internet. 🏪 na nossa loja">
+ <div class="topo"><img src="img/app-idioma.png" alt="" loading="lazy">
+  <div><h3>Game Language</h3><div class="repo">Jorditomasg/ps4-game-language</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>Escolhe em que idioma cada jogo abre, pela região do jogo. Resolve o caso clássico: jogo europeu abrindo em português de Portugal ou em inglês. Ele instala o próprio plugin sozinho.</p><p class="obs">🔎 Conferido: sem vírus e não usa a internet.</p>
+ <div class="rodape"><span>⭐ 3 · atualizado há 1 mês</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/Jorditomasg/ps4-game-language" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-loja" data-selo="loja" data-busca="gerenciador de plugins ezecernadas/goldhen-plugin-manager liga e desliga plugins por jogo, com caixinhas, sem editar arquivo pelo ftp. também ajusta o controle (zona morta, botões, vibração) e o idioma forçado. conferido: sem vírus; só fala com o github. 🏪 na nossa loja">
+ <div class="topo"><img src="img/app-plugins.png" alt="" loading="lazy">
+  <div><h3>Gerenciador de Plugins</h3><div class="repo">ezecernadas/goldhen-plugin-manager</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>Liga e desliga plugins por jogo, com caixinhas, sem editar arquivo pelo FTP. Também ajusta o controle (zona morta, botões, vibração) e o idioma forçado.</p><p class="obs">🔎 Conferido: sem vírus; só fala com o GitHub.</p>
+ <div class="rodape"><span>⭐ 1 · atualizado há 3 meses</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/ezecernadas/goldhen-plugin-manager" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-cuidado" data-selo="cuidado" data-busca="plugins manager (outro) indrasundanese/ps4-plugins-manager faz quase o mesmo que o de cima, mas a licença não está clara. preferimos o outro. conferido: sem vírus. ⚠️ cuidado">
+ <div class="topo"><img src="img/av_indrasundanese.png" alt="" loading="lazy">
+  <div><h3>Plugins Manager (outro)</h3><div class="repo">indrasundanese/PS4-Plugins-Manager</div><span class="selo cuidado">⚠️ Cuidado</span></div></div>
+ <p>Faz quase o mesmo que o de cima, mas a licença não está clara. Preferimos o outro.</p><p class="obs">🔎 Conferido: sem vírus.</p>
+ <div class="rodape"><span>⭐ 2 · atualizado há 27 dias</span><a class="gh" href="https://github.com/indrasundanese/PS4-Plugins-Manager" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="controle de xbox crucifix86/xbox_controller_plugin faz controle de xbox 360 com fio funcionar nos jogos. sem vírus. não serve pra você (usa o controle do ps4). 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_crucifix86.png" alt="" loading="lazy">
+  <div><h3>Controle de Xbox</h3><div class="repo">crucifix86/xbox_controller_plugin</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Faz controle de Xbox 360 com fio funcionar nos jogos.</p><p class="obs">🔎 Sem vírus. Não serve pra você (usa o controle do PS4).</p>
+ <div class="rodape"><span>⭐ 14 · atualizado há 1 ano</span><a class="gh" href="https://github.com/crucifix86/xbox_controller_plugin" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="mira pelo giroscópio pushkar97/gyro-aim-plugin mirar inclinando o controle, como no switch, em jogos que não têm isso. sem vírus; ainda versão 0.0.2. 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_pushkar97.png" alt="" loading="lazy">
+  <div><h3>Mira pelo giroscópio</h3><div class="repo">pushkar97/gyro-aim-plugin</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Mirar inclinando o controle, como no Switch, em jogos que não têm isso.</p><p class="obs">🔎 Sem vírus; ainda versão 0.0.2.</p>
+ <div class="rodape"><span>⭐ 8 · atualizado há 4 meses</span><a class="gh" href="https://github.com/pushkar97/gyro-aim-plugin" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="remotepad xfangfang/remotepad usa outros aparelhos como controles extras para jogar em vários na mesma tela. ainda em construção.  🧪 novo / em teste">
+ <div class="topo"><img src="img/av_xfangfang.png" alt="" loading="lazy">
+  <div><h3>remotePad</h3><div class="repo">xfangfang/remotePad</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Usa outros aparelhos como controles extras para jogar em vários na mesma tela. Ainda em construção.</p>
+ <div class="rodape"><span>⭐ 56 · atualizado há 1 ano</span><a class="gh" href="https://github.com/xfangfang/remotePad" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="trapacas"><h2>🎯 Trapaças e patches <small>6</small></h2><p class="desc">Vida infinita, dinheiro, 60 FPS. Tudo pelo menu do GoldHEN.</p>
+<div class="grade"><article class="card s-rec" data-selo="rec" data-busca="banco de trapaças goldhen/goldhen_cheat_repository trapaças de mais de 1.700 jogos, prontas para o menu do goldhen.  ✅ recomendado">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>Banco de trapaças</h3><div class="repo">GoldHEN/GoldHEN_Cheat_Repository</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>Trapaças de mais de 1.700 jogos, prontas para o menu do GoldHEN.</p>
+ <div class="rodape"><span>⭐ 700 · atualizado há 2 dias</span><a class="gh" href="https://github.com/GoldHEN/GoldHEN_Cheat_Repository" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-loja" data-selo="loja" data-busca="gerenciador de trapaças bucanero/ps4cheatsmanager baixa, atualiza e liga as trapaças e os patches de cada jogo, tudo pelo controle. conferido: sem vírus. 🏪 na nossa loja">
+ <div class="topo"><img src="img/app-trapacas.png" alt="" loading="lazy">
+  <div><h3>Gerenciador de Trapaças</h3><div class="repo">bucanero/PS4CheatsManager</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>Baixa, atualiza e liga as trapaças e os patches de cada jogo, tudo pelo controle.</p><p class="obs">🔎 Conferido: sem vírus.</p>
+ <div class="rodape"><span>⭐ 370 · atualizado há 1 ano</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/bucanero/PS4CheatsManager" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-rec" data-selo="rec" data-busca="patches (60 fps) goldhen/goldhen_patch_repository patches que destravam 60 fps, mudam resolução e corrigem coisas. funciona com o plugin game patch. arquivado, mas ainda funciona. ✅ recomendado">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>Patches (60 FPS)</h3><div class="repo">GoldHEN/GoldHEN_Patch_Repository</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>Patches que destravam 60 FPS, mudam resolução e corrigem coisas. Funciona com o plugin Game Patch.</p><p class="obs">🔎 Arquivado, mas ainda funciona.</p>
+ <div class="rodape"><span>⭐ 39 · atualizado há 2 anos · arquivado</span><a class="gh" href="https://github.com/GoldHEN/GoldHEN_Patch_Repository" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-info" data-selo="info" data-busca="cheat manager (antigo) goldhen/goldhen_cheat_manager o gerenciador antigo de trapaças. o do bucanero, acima, é mais novo.  ℹ️ bom saber">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>Cheat Manager (antigo)</h3><div class="repo">GoldHEN/GoldHEN_Cheat_Manager</div><span class="selo info">ℹ️ Bom saber</span></div></div>
+ <p>O gerenciador antigo de trapaças. O do bucanero, acima, é mais novo.</p>
+ <div class="rodape"><span>⭐ 101 · atualizado há 2 anos · arquivado</span><a class="gh" href="https://github.com/GoldHEN/GoldHEN_Cheat_Manager" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-pc" data-selo="pc" data-busca="ps4 cheater neo avan06/ps4cheaterneo no pc: procura na memória do jogo para você criar a sua própria trapaça. precisa do ps4debug.  💻 no pc/celular">
+ <div class="topo"><img src="img/av_avan06.png" alt="" loading="lazy">
+  <div><h3>PS4 Cheater Neo</h3><div class="repo">avan06/PS4CheaterNeo</div><span class="selo pc">💻 No PC/celular</span></div></div>
+ <p>No PC: procura na memória do jogo para você criar a sua própria trapaça. Precisa do ps4debug.</p>
+ <div class="rodape"><span>⭐ 95 · atualizado há 8 meses</span><a class="gh" href="https://github.com/avan06/PS4CheaterNeo" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-pc" data-selo="pc" data-busca="ps4debug goldhen/ps4debug deixa o pc olhar a memória do ps4 enquanto o jogo roda. é a base das ferramentas de criar trapaça.  💻 no pc/celular">
+ <div class="topo"><img src="img/av_goldhen.png" alt="" loading="lazy">
+  <div><h3>ps4debug</h3><div class="repo">GoldHEN/ps4debug</div><span class="selo pc">💻 No PC/celular</span></div></div>
+ <p>Deixa o PC olhar a memória do PS4 enquanto o jogo roda. É a base das ferramentas de criar trapaça.</p>
+ <div class="rodape"><span>⭐ 125 · atualizado há 1 ano</span><a class="gh" href="https://github.com/GoldHEN/ps4debug" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="saves"><h2>💾 Saves <small>2</small></h2><p class="desc">Guardar, restaurar e mexer nos seus saves.</p>
+<div class="grade"><article class="card s-loja" data-selo="loja" data-busca="apollo bucanero/apollo-ps4 copia os seus saves para o pendrive e de volta, aplica trapaças em save e troca save entre contas. já estava na loja. 🏪 na nossa loja">
+ <div class="topo"><img src="img/app-apollo.png" alt="" loading="lazy">
+  <div><h3>Apollo</h3><div class="repo">bucanero/apollo-ps4</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>Copia os seus saves para o pendrive e de volta, aplica trapaças em save e troca save entre contas.</p><p class="obs">🔎 Já estava na Loja.</p>
+ <div class="rodape"><span>⭐ 748 · atualizado há 2 dias</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/bucanero/apollo-ps4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-pc" data-selo="pc" data-busca="htos hzhreal/htos robô do discord e programa que usa um ps4 desbloqueado para abrir e mexer em saves. para quem quer ir fundo.  💻 no pc/celular">
+ <div class="topo"><img src="img/av_hzhreal.png" alt="" loading="lazy">
+  <div><h3>HTOS</h3><div class="repo">hzhreal/HTOS</div><span class="selo pc">💻 No PC/celular</span></div></div>
+ <p>Robô do Discord e programa que usa um PS4 desbloqueado para abrir e mexer em saves. Para quem quer ir fundo.</p>
+ <div class="rodape"><span>⭐ 105 · atualizado hoje</span><a class="gh" href="https://github.com/hzhreal/HTOS" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="instalar"><h2>📦 Instalar e organizar <small>7</small></h2><p class="desc">Lojas, instaladores e menus de jogos.</p>
+<div class="grade"><article class="card s-loja" data-selo="loja" data-busca="instalador (rpi nextgen) aldysan/ps4_remote_pkg_installer_nextgen recebe o pedido de instalação pela rede e baixa o jogo direto no ps4. é o motor da nossa loja.  🏪 na nossa loja">
+ <div class="topo"><img src="img/app-instalador.png" alt="" loading="lazy">
+  <div><h3>Instalador (RPI NextGen)</h3><div class="repo">AldySan/ps4_remote_pkg_installer_nextgen</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>Recebe o pedido de instalação pela rede e baixa o jogo direto no PS4. É o motor da nossa Loja.</p>
+ <div class="rodape"><span>⭐ 12 · atualizado há 30 dias</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/AldySan/ps4_remote_pkg_installer_nextgen" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-rec" data-selo="rec" data-busca="itemzflow lightningmods/itemzflow menu de jogos bonito, no lugar da tela inicial: capas, organizar, ligar patches e trapaças. o instalador sai pelo site do autor. ✅ recomendado">
+ <div class="topo"><img src="img/av_lightningmods.png" alt="" loading="lazy">
+  <div><h3>Itemzflow</h3><div class="repo">LightningMods/Itemzflow</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>Menu de jogos bonito, no lugar da tela inicial: capas, organizar, ligar patches e trapaças.</p><p class="obs">🔎 O instalador sai pelo site do autor.</p>
+ <div class="rodape"><span>⭐ 423 · atualizado hoje</span><a class="gh" href="https://github.com/LightningMods/Itemzflow" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-rec" data-selo="rec" data-busca="homebrew store lightningmods/ps4-store a loja de apps caseiros mais conhecida. só tem homebrew (apps gratuitos), não jogos comerciais.  ✅ recomendado">
+ <div class="topo"><img src="img/av_lightningmods.png" alt="" loading="lazy">
+  <div><h3>Homebrew Store</h3><div class="repo">LightningMods/PS4-Store</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>A loja de apps caseiros mais conhecida. Só tem homebrew (apps gratuitos), não jogos comerciais.</p>
+ <div class="rodape"><span>⭐ 371 · atualizado há 20 dias</span><a class="gh" href="https://github.com/LightningMods/PS4-Store" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-cuidado" data-selo="cuidado" data-busca="fpkgi itsjokerzz/fpkgi instalador por listas. o app em si é bom, mas quase todas as listas que circulam por aí são de jogos piratas. a gente usa com a nossa lista.  ⚠️ cuidado">
+ <div class="topo"><img src="img/av_itsjokerzz.png" alt="" loading="lazy">
+  <div><h3>FPKGi</h3><div class="repo">ItsJokerZz/FPKGi</div><span class="selo cuidado">⚠️ Cuidado</span></div></div>
+ <p>Instalador por listas. O app em si é bom, mas quase todas as listas que circulam por aí são de jogos piratas. A gente usa com a NOSSA lista.</p>
+ <div class="rodape"><span>⭐ 363 · atualizado há 10 meses · arquivado</span><a class="gh" href="https://github.com/ItsJokerZz/FPKGi" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="ps4 download manager kelvinries/ps4-download-manager feito por brasileiro: baixa e instala pacotes mandando pelo celular ou pelo pc. ainda não testamos. 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_kelvinries.png" alt="" loading="lazy">
+  <div><h3>PS4 Download Manager</h3><div class="repo">kelvinries/PS4-Download-Manager</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Feito por brasileiro: baixa e instala pacotes mandando pelo celular ou pelo PC.</p><p class="obs">🔎 Ainda não testamos.</p>
+ <div class="rodape"><span>⭐ 29 · atualizado hoje</span><a class="gh" href="https://github.com/kelvinries/PS4-Download-Manager" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="ps package pusher pinkybozz/ps-package-pusher no pc (windows): arrasta o arquivo e ele manda pro ps4 instalar. ainda não testamos. 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_pinkybozz.png" alt="" loading="lazy">
+  <div><h3>PS Package Pusher</h3><div class="repo">pinkyBOZZ/PS-Package-Pusher</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>No PC (Windows): arrasta o arquivo e ele manda pro PS4 instalar.</p><p class="obs">🔎 Ainda não testamos.</p>
+ <div class="rodape"><span>⭐ 9 · atualizado há 24 dias</span><a class="gh" href="https://github.com/pinkyBOZZ/PS-Package-Pusher" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="lodestar felipebasurto/lodestar-ps4 organiza e instala pacotes que estão no pendrive. ainda não testamos. 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_felipebasurto.png" alt="" loading="lazy">
+  <div><h3>Lodestar</h3><div class="repo">felipebasurto/Lodestar-PS4</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Organiza e instala pacotes que estão no pendrive.</p><p class="obs">🔎 Ainda não testamos.</p>
+ <div class="rodape"><span>⭐ 26 · atualizado há 3 dias</span><a class="gh" href="https://github.com/felipebasurto/Lodestar-PS4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="emu"><h2>🕹️ Emuladores <small>4</small></h2><p class="desc">Outros consoles rodando no PS4. Os jogos têm que ser seus (cópia do seu disco/cartucho).</p>
+<div class="grade"><article class="card s-loja" data-selo="loja" data-busca="m33 (psp) ihaideez/m33 o emulador ppsspp no ps4: jogos de psp com estados salvos, trapaças e até o menu original do psp. conferido: sem vírus. os jogos têm que ser seus. 🏪 na nossa loja">
+ <div class="topo"><img src="img/app-psp.png" alt="" loading="lazy">
+  <div><h3>M33 (PSP)</h3><div class="repo">iHaiDeeZ/M33</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>O emulador PPSSPP no PS4: jogos de PSP com estados salvos, trapaças e até o menu original do PSP.</p><p class="obs">🔎 Conferido: sem vírus. Os jogos têm que ser seus.</p>
+ <div class="rodape"><span>⭐ 94 · atualizado há 1 mês</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/iHaiDeeZ/M33" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="caliza (ps2) felipebasurto/caliza emulador de playstation 2, feito a partir do pcsx2. sem vírus, mas é muito novo (versão 0.7). 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_felipebasurto.png" alt="" loading="lazy">
+  <div><h3>Caliza (PS2)</h3><div class="repo">felipebasurto/caliza</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Emulador de PlayStation 2, feito a partir do PCSX2.</p><p class="obs">🔎 Sem vírus, mas é muito novo (versão 0.7).</p>
+ <div class="rodape"><span>⭐ 26 · atualizado hoje</span><a class="gh" href="https://github.com/felipebasurto/caliza" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="rpcs3 (ps3) ihaideez/rcps3 emulador de ps3 adaptado para o ps4. experimental: o ps4 é fraco para isso. sem vírus. 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_ihaideez.png" alt="" loading="lazy">
+  <div><h3>RPCS3 (PS3)</h3><div class="repo">iHaiDeeZ/rcps3</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Emulador de PS3 adaptado para o PS4. Experimental: o PS4 é fraco para isso.</p><p class="obs">🔎 Sem vírus.</p>
+ <div class="rodape"><span>⭐ 48 · atualizado há 18 dias</span><a class="gh" href="https://github.com/iHaiDeeZ/rcps3" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-cuidado" data-selo="cuidado" data-busca="emusuni arturofuentes1988/emusuni 20 consoles retrô num app só. mas vem com um baixador de jogos pirata embutido (&quot;jacksparrow&quot;, puxa do mega) e chat que passa pelo servidor do autor. sem vírus, mas não pusemos na loja. ⚠️ cuidado">
+ <div class="topo"><img src="img/av_arturofuentes1988.png" alt="" loading="lazy">
+  <div><h3>EmuSuNi</h3><div class="repo">arturofuentes1988/EmuSuNi</div><span class="selo cuidado">⚠️ Cuidado</span></div></div>
+ <p>20 consoles retrô num app só. MAS vem com um baixador de jogos pirata embutido ("JackSparrow", puxa do MEGA) e chat que passa pelo servidor do autor.</p><p class="obs">🔎 Sem vírus, mas não pusemos na Loja.</p>
+ <div class="rodape"><span>⭐ 158 · atualizado há 3 dias</span><a class="gh" href="https://github.com/arturofuentes1988/EmuSuNi" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="video"><h2>📺 Vídeo, nuvem e jogar à distância <small>5</small></h2><p class="desc">YouTube, jogos na nuvem e o PS4 em outra tela.</p>
+<div class="grade"><article class="card s-loja" data-selo="loja" data-busca="playtube lowgandev/playtubeps4 youtube sem propaganda: pula patrocínio e enrolação (sponsorblock), capítulos, baixar vídeo para ver depois. conta google é opcional. conferido: sem vírus. 🏪 na nossa loja">
+ <div class="topo"><img src="img/app-youtube.png" alt="" loading="lazy">
+  <div><h3>Playtube</h3><div class="repo">LowganDev/PlaytubePS4</div><span class="selo loja">🏪 Na nossa Loja</span></div></div>
+ <p>YouTube sem propaganda: pula patrocínio e enrolação (SponsorBlock), capítulos, baixar vídeo para ver depois. Conta Google é opcional.</p><p class="obs">🔎 Conferido: sem vírus.</p>
+ <div class="rodape"><span>⭐ 24 · atualizado hoje</span><a class="bt-loja" href="http://loja-ps4.volley-sync.workers.dev/">🏪 Ver na Loja</a><a class="gh" href="https://github.com/LowganDev/PlaytubePS4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-pc" data-selo="pc" data-busca="chiaki-ng chiaki-ng/chiaki-ng no pc ou celular: joga o seu ps4 em outra tela pela rede (remote play aberto).  💻 no pc/celular">
+ <div class="topo"><img src="img/av_chiaki-ng.png" alt="" loading="lazy">
+  <div><h3>chiaki-ng</h3><div class="repo">chiaki-ng/chiaki-ng</div><span class="selo pc">💻 No PC/celular</span></div></div>
+ <p>No PC ou celular: joga o seu PS4 em outra tela pela rede (Remote Play aberto).</p>
+ <div class="rodape"><span>⭐ 3,6 mil · atualizado hoje</span><a class="gh" href="https://github.com/chiaki-ng/chiaki-ng" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="xcloud4 asp11edgr/xcloud4 jogos do xbox pela nuvem no ps4. precisa de game pass ultimate e de entrar com a conta microsoft dentro do app. sem vírus; não pusemos (pede senha de conta). 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_asp11edgr.png" alt="" loading="lazy">
+  <div><h3>XCloud4</h3><div class="repo">asp11edgr/XCloud4</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Jogos do Xbox pela nuvem no PS4. Precisa de Game Pass Ultimate e de entrar com a conta Microsoft dentro do app.</p><p class="obs">🔎 Sem vírus; não pusemos (pede senha de conta).</p>
+ <div class="rodape"><span>⭐ 88 · atualizado há 1 mês</span><a class="gh" href="https://github.com/asp11edgr/XCloud4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="opennow ihaideez/opennow-ps4 geforce now (jogos de pc pela nuvem) no ps4. precisa de conta nvidia. sem vírus; não pusemos. 🧪 novo / em teste">
+ <div class="topo"><img src="img/av_ihaideez.png" alt="" loading="lazy">
+  <div><h3>OpenNOW</h3><div class="repo">iHaiDeeZ/OpenNOW-PS4</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>GeForce NOW (jogos de PC pela nuvem) no PS4. Precisa de conta NVIDIA.</p><p class="obs">🔎 Sem vírus; não pusemos.</p>
+ <div class="rodape"><span>⭐ 33 · atualizado há 18 dias</span><a class="gh" href="https://github.com/iHaiDeeZ/OpenNOW-PS4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-info" data-selo="info" data-busca="orbisrpc sirhumza/orbisrpc mostra no discord o jogo que você está jogando no ps4. arquivado. ℹ️ bom saber">
+ <div class="topo"><img src="img/av_sirhumza.png" alt="" loading="lazy">
+  <div><h3>orbisRPC</h3><div class="repo">SirHumza/orbisRPC</div><span class="selo info">ℹ️ Bom saber</span></div></div>
+ <p>Mostra no Discord o jogo que você está jogando no PS4.</p><p class="obs">🔎 Arquivado.</p>
+ <div class="rodape"><span>⭐ 28 · atualizado há 17 dias · arquivado</span><a class="gh" href="https://github.com/SirHumza/orbisRPC" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="ports"><h2>🏗️ Jogos livres feitos para o PS4 <small>2</small></h2><p class="desc">Jogos gratuitos/abertos que ganharam versão de PS4.</p>
+<div class="grade"><article class="card s-novo" data-selo="novo" data-busca="sonic robo blast 2 ihaideez/srb2-ps4 jogo de fã do sonic, gratuito e aberto, rodando no ps4.  🧪 novo / em teste">
+ <div class="topo"><img src="img/av_ihaideez.png" alt="" loading="lazy">
+  <div><h3>Sonic Robo Blast 2</h3><div class="repo">iHaiDeeZ/SRB2-PS4</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Jogo de fã do Sonic, gratuito e aberto, rodando no PS4.</p>
+ <div class="rodape"><span>⭐ 8 · atualizado há 2 meses</span><a class="gh" href="https://github.com/iHaiDeeZ/SRB2-PS4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="xash3d andrewst22/xash3d-ps4-port motor que roda half-life e mods dele. precisa dos arquivos do seu half-life.  🧪 novo / em teste">
+ <div class="topo"><img src="img/av_andrewst22.png" alt="" loading="lazy">
+  <div><h3>Xash3D</h3><div class="repo">Andrewst22/xash3d-ps4-port</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Motor que roda Half-Life e mods dele. Precisa dos arquivos do seu Half-Life.</p>
+ <div class="rodape"><span>⭐ 11 · atualizado hoje</span><a class="gh" href="https://github.com/Andrewst22/xash3d-ps4-port" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="pc"><h2>🛠️ Para criar e traduzir (no PC) <small>4</small></h2><p class="desc">O que a gente usa para montar a Loja, os mods e as traduções.</p>
+<div class="grade"><article class="card s-rec" data-selo="rec" data-busca="openorbis openorbis/openorbis-ps4-toolchain kit para criar apps de ps4 sem o kit oficial da sony. a nossa loja do gabriel foi feita com ele.  ✅ recomendado">
+ <div class="topo"><img src="img/av_openorbis.png" alt="" loading="lazy">
+  <div><h3>OpenOrbis</h3><div class="repo">OpenOrbis/OpenOrbis-PS4-Toolchain</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>Kit para criar apps de PS4 sem o kit oficial da Sony. A nossa Loja do Gabriel foi feita com ele.</p>
+ <div class="rodape"><span>⭐ 758 · atualizado há 9 meses</span><a class="gh" href="https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-rec" data-selo="rec" data-busca="liborbispkg maxton/liborbispkg abre e monta arquivos pkg do ps4. é a base das nossas ferramentas de tradução (montar e conferir os jogos).  ✅ recomendado">
+ <div class="topo"><img src="img/av_maxton.png" alt="" loading="lazy">
+  <div><h3>LibOrbisPkg</h3><div class="repo">maxton/LibOrbisPkg</div><span class="selo rec">✅ Recomendado</span></div></div>
+ <p>Abre e monta arquivos PKG do PS4. É a base das nossas ferramentas de tradução (montar e conferir os jogos).</p>
+ <div class="rodape"><span>⭐ 390 · atualizado há 3 anos</span><a class="gh" href="https://github.com/maxton/LibOrbisPkg" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-pc" data-selo="pc" data-busca="shadps4 shadps4-emu/shadps4 emulador de ps4 no pc. curiosidade: precisa de pc forte (o seu tem 8 gb, fica pesado).  💻 no pc/celular">
+ <div class="topo"><img src="img/av_shadps4-emu.png" alt="" loading="lazy">
+  <div><h3>shadPS4</h3><div class="repo">shadps4-emu/shadPS4</div><span class="selo pc">💻 No PC/celular</span></div></div>
+ <p>Emulador de PS4 no PC. Curiosidade: precisa de PC forte (o seu tem 8 GB, fica pesado).</p>
+ <div class="rodape"><span>⭐ 34,5 mil · atualizado há 2 dias</span><a class="gh" href="https://github.com/shadps4-emu/shadPS4" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="opengnm ps4-opengnm/opengnm biblioteca de gráficos aberta para programadores de ps4.  🧪 novo / em teste">
+ <div class="topo"><img src="img/av_ps4-opengnm.png" alt="" loading="lazy">
+  <div><h3>OpenGNM</h3><div class="repo">PS4-OpenGNM/opengnm</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Biblioteca de gráficos aberta para programadores de PS4.</p>
+ <div class="rodape"><span>⭐ 49 · atualizado há 4 meses</span><a class="gh" href="https://github.com/PS4-OpenGNM/opengnm" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="linux"><h2>🐧 Linux no PS4 <small>2</small></h2><p class="desc">Transformar o PS4 num computador. Avançado.</p>
+<div class="grade"><article class="card s-info" data-selo="info" data-busca="ps4 linux loader valentinbreiz/ps4-linux-loader liga o linux no ps4. projeto antigo, para versões velhas do sistema.  ℹ️ bom saber">
+ <div class="topo"><img src="img/av_valentinbreiz.png" alt="" loading="lazy">
+  <div><h3>PS4 Linux Loader</h3><div class="repo">valentinbreiz/PS4-Linux-Loader</div><span class="selo info">ℹ️ Bom saber</span></div></div>
+ <p>Liga o Linux no PS4. Projeto antigo, para versões velhas do sistema.</p>
+ <div class="rodape"><span>⭐ 148 · atualizado há 7 anos</span><a class="gh" href="https://github.com/valentinbreiz/PS4-Linux-Loader" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article><article class="card s-novo" data-selo="novo" data-busca="payloads de linux ps4boot/ps4-linux-payloads-archive arquivos para ligar o linux em versões mais novas do sistema.  🧪 novo / em teste">
+ <div class="topo"><img src="img/av_ps4boot.png" alt="" loading="lazy">
+  <div><h3>Payloads de Linux</h3><div class="repo">ps4boot/ps4-linux-payloads-archive</div><span class="selo novo">🧪 Novo / em teste</span></div></div>
+ <p>Arquivos para ligar o Linux em versões mais novas do sistema.</p>
+ <div class="rodape"><span>⭐ 79 · atualizado há 4 meses · arquivado</span><a class="gh" href="https://github.com/ps4boot/ps4-linux-payloads-archive" target="_blank" rel="noopener">Abrir no GitHub ↗</a></div>
+</article></div></section><section id="nao"><h2>🚫 Não use <small>6</small></h2><p class="desc">Pirataria, golpe, vírus ou ban. Estão aqui para você reconhecer e fugir.</p>
+<div class="grade"><article class="card s-nao" data-selo="nao" data-busca="null-store lastrowcritic/null-store-ps4 catálogo de jogos por torrent. pirataria.  🚫 não use">
+ <div class="topo"><img src="img/av_lastrowcritic.png" alt="" loading="lazy">
+  <div><h3>null-store</h3><div class="repo">lastrowcritic/null-store-ps4</div><span class="selo nao">🚫 Não use</span></div></div>
+ <p>Catálogo de jogos por torrent. Pirataria.</p>
+ <div class="rodape"><span>⭐ 153 · atualizado há 24 dias</span></div>
+</article><article class="card s-nao" data-selo="nao" data-busca="sspi xyhlo/sspi busca jogos em &quot;fontes da comunidade&quot; e serviços de download pago. pirataria, e o código é fechado.  🚫 não use">
+ <div class="topo"><img src="img/av_xyhlo.png" alt="" loading="lazy">
+  <div><h3>SSPI</h3><div class="repo">Xyhlo/SSPI</div><span class="selo nao">🚫 Não use</span></div></div>
+ <p>Busca jogos em "fontes da comunidade" e serviços de download pago. Pirataria, e o código é fechado.</p>
+ <div class="rodape"><span>⭐ 189 · atualizado há 1 mês</span></div>
+</article><article class="card s-nao" data-selo="nao" data-busca="listas de jogos optitronoffical/fpkgi-data-package listas com centenas de jogos para o fpkgi. pirataria.  🚫 não use">
+ <div class="topo"><img src="img/av_optitronoffical.png" alt="" loading="lazy">
+  <div><h3>Listas de jogos</h3><div class="repo">OptiTronOffical/FPKGI-Data-package</div><span class="selo nao">🚫 Não use</span></div></div>
+ <p>Listas com centenas de jogos para o FPKGi. Pirataria.</p>
+ <div class="rodape"><span>⭐ 54 · atualizado há 2 meses</span></div>
+</article><article class="card s-nao" data-selo="nao" data-busca="&quot;jogos da nintendo no ps4&quot; ihaideez/smw mario wonder, smash, zelda e max payne 3 &quot;recompilados&quot; para o ps4 (mesmo autor tem vários). precisam dos arquivos desses jogos de outro console e têm risco jurídico.  🚫 não use">
+ <div class="topo"><img src="img/av_ihaideez.png" alt="" loading="lazy">
+  <div><h3>&quot;Jogos da Nintendo no PS4&quot;</h3><div class="repo">iHaiDeeZ/SMW</div><span class="selo nao">🚫 Não use</span></div></div>
+ <p>Mario Wonder, Smash, Zelda e Max Payne 3 "recompilados" para o PS4 (mesmo autor tem vários). Precisam dos arquivos desses jogos de outro console e têm risco jurídico.</p>
+ <div class="rodape"><span>⭐ 121 · atualizado há 2 meses</span></div>
+</article><article class="card s-nao" data-selo="nao" data-busca="menu de gta v insulinengine/insulingtav menu de trapaça para gta. no online dá banimento.  🚫 não use">
+ <div class="topo"><img src="img/av_insulinengine.png" alt="" loading="lazy">
+  <div><h3>Menu de GTA V</h3><div class="repo">InsulinEngine/InsulinGTAV</div><span class="selo nao">🚫 Não use</span></div></div>
+ <p>Menu de trapaça para GTA. No online dá banimento.</p>
+ <div class="rodape"><span>⭐ 5 · atualizado há 3 meses</span></div>
+</article><article class="card s-nao" data-selo="nao" data-busca="&quot;conserto de ftp&quot; ps4-ftp-client-access-payload-windows/patch golpe típico: conta com 0 estrelas, nome comprido e promessa de &quot;controle total&quot;. esse tipo de projeto costuma trazer vírus para o pc.  🚫 não use">
+ <div class="topo"><img src="img/av_ps4-ftp-client-access-payload-windows.png" alt="" loading="lazy">
+  <div><h3>&quot;Conserto de FTP&quot;</h3><div class="repo">ps4-ftp-client-access-payload-windows/patch</div><span class="selo nao">🚫 Não use</span></div></div>
+ <p>Golpe típico: conta com 0 estrelas, nome comprido e promessa de "controle total". Esse tipo de projeto costuma trazer vírus para o PC.</p>
+ <div class="rodape"><span>⭐ 0 · atualizado há 1 ano</span></div>
+</article></div></section>
+<p class="vazio" id="vazio">Nada com esse nome. Tenta outra palavra 🙂</p>
+<div class="caixa"><h2>📖 Palavras difíceis</h2><div class="glos"><div><b>GoldHEN</b> O programa que desbloqueia o PS4 até ele desligar.</div><div><b>Homebrew</b> App caseiro, feito por fãs, de graça.</div><div><b>PKG</b> O &quot;instalador&quot; de um jogo ou app de PS4.</div><div><b>Plugin</b> Código pequeno que o GoldHEN põe dentro do jogo antes de ele abrir.</div><div><b>AFR</b> Plugin que faz o jogo ler os nossos arquivos no lugar dos dele: mod sem reinstalar.</div><div><b>Patch</b> Correção. No GoldHEN, os patches mudam FPS, resolução etc.</div><div><b>FTP</b> Jeito de mandar arquivos do PC/celular para o PS4 pela rede.</div><div><b>Release</b> A aba do GitHub onde fica o arquivo pronto para baixar.</div><div><b>★ Estrelas</b> Quantas pessoas marcaram o projeto. Mais estrelas = mais confiável.</div></div></div>
+<div class="caixa"><h2>🛡️ Como a gente confere um app novo</h2>
+<p>1️⃣ Baixa só da aba <b>Releases</b> do projeto, nunca de site de terceiros. 2️⃣ Passa o antivírus do Windows. 3️⃣ Abre o pacote e lista <b>com quais sites ele conversa</b>. 4️⃣ Olha de perto qualquer coisa estranha. Só então vai pra Loja.</p>
+<p>🚩 Sinais de golpe: 0 estrelas, conta criada ontem, nome comprido cheio de palavras ("fix", "unlock", "full access"), arquivo .exe para "consertar" o PS4.</p></div>
+</main>
+<footer>Feito para o Gabriel · levantamento de 19/12/2026 · uso caseiro</footer>
+<script>
+var f='',q=document.getElementById('q'),cs=document.querySelectorAll('.card'),ch=document.querySelectorAll('.chip'),ss=document.querySelectorAll('main section');
+function filtra(){var t=q.value.toLowerCase().trim(),n=0;
+for(var i=0;i<cs.length;i++){var c=cs[i],ok=(!f||c.getAttribute('data-selo')==f||(f=='rec'&&c.getAttribute('data-selo')=='loja'))&&(!t||c.getAttribute('data-busca').indexOf(t)>=0);c.classList.toggle('esc',!ok);if(ok)n++;}
+for(var j=0;j<ss.length;j++){ss[j].classList.toggle('esc',!ss[j].querySelector('.card:not(.esc)'));}
+document.getElementById('vazio').style.display=n?'none':'block';}
+q.addEventListener('input',filtra);
+for(var k=0;k<ch.length;k++)ch[k].addEventListener('click',function(){for(var z=0;z<ch.length;z++)ch[z].classList.remove('on');this.classList.add('on');f=this.getAttribute('data-f');filtra();});
+var qq=document.querySelectorAll('.qq');for(var m=0;m<qq.length;m++)qq[m].addEventListener('click',function(ev){ev.preventDefault();q.value=this.getAttribute('data-q');filtra();window.scrollTo(0,document.querySelector('main').offsetTop);});
+</script></body></html>
